@@ -8,8 +8,9 @@
 
 ## Classes
 
-| [`DataPoint`](#iot_devices.datapoints.DataPoint)               |    |
+| [`DataRequest`](#iot_devices.datapoints.DataRequest)           |    |
 |----------------------------------------------------------------|----|
+| [`DataPoint`](#iot_devices.datapoints.DataPoint)               |    |
 | [`StringDataPoint`](#iot_devices.datapoints.StringDataPoint)   |    |
 | [`NumericDataPoint`](#iot_devices.datapoints.NumericDataPoint) |    |
 | [`ObjectDataPoint`](#iot_devices.datapoints.ObjectDataPoint)   |    |
@@ -20,6 +21,8 @@
 ### iot_devices.datapoints.AnyDataPointType
 
 ### iot_devices.datapoints.DataPointTypeVar
+
+### *class* iot_devices.datapoints.DataRequest
 
 ### *class* iot_devices.datapoints.DataPoint(device: [iot_devices.device.Device](../device/index.md#iot_devices.device.Device), datapoint_name: str, requestable: bool = True, writable: bool = True)
 

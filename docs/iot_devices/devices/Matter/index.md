@@ -47,11 +47,11 @@ to the schema too.
 
 #### \_\_closing *= False*
 
-#### host *: [iot_devices.host.Host](../../host/index.md#iot_devices.host.Host)*
+#### host *: [iot_devices.host.Host](../../host/index.md#iot_devices.host.Host)[Any]*
 
 #### host_data *: dict[str, Any]*
 
-#### datapoint_getter_functions *: dict[str, collections.abc.Callable]*
+#### datapoint_getter_functions *: dict[str, collections.abc.Callable[[[iot_devices.datapoints.DataRequest](../../datapoints/index.md#iot_devices.datapoints.DataRequest)], Any]]*
 
 #### metadata *: dict[str, Any]*
 
@@ -62,12 +62,25 @@ and nobody wants to see them clutter up anything
 or slow down the system when they change.
 Putting data here should have no side effects.
 
-#### datapoints *: dict[str, [iot_devices.datapoints.DataPoint](../../datapoints/index.md#iot_devices.datapoints.DataPoint)]*
+#### datapoints *: dict[str, [iot_devices.datapoints.DataPoint](../../datapoints/index.md#iot_devices.datapoints.DataPoint)[Any]]*
 
 Device instanes all have unique names not shared with anything
 else in that host.
 
 #### \_\_repr_\_() → str
+
+#### *classmethod* dynamic_schema(old_config: dict[str, Any]) → dict[str, Any]
+
+Used to dynamically discover schema additions like examples
+and help info.
+
+Args:
+: old_config: The current config of the device, which may be used
+  : to determine what the new schema should be.
+
+#### dynamic_readme() → str
+
+Allows dynamically generating a help page
 
 #### get_parent(typeof: type[DeviceClassTypeVar]) → DeviceClassTypeVar
 
@@ -221,7 +234,7 @@ Returns:
 : A dict of device data dicts that could be used
   to create a new device, indexed by a descriptive name.
 
-#### set_config_default(key: str, value: str)
+#### set_config_default(key: str, value: Any)
 
 sets an top-level option in self.config if it
 does not exist or is blank.
@@ -259,7 +272,7 @@ Helper function that just calls handle_error with a traceback.
 
 Handle arbitrary messages from the host
 
-#### numeric_data_point(name: str, , min: float | None = None, max: float | None = None, hi: float | None = None, lo: float | None = None, default: float | None = None, description: str = '', unit: str = '', handler: collections.abc.Callable[[float, float, Any], Any] | None = None, interval: float = 0, subtype: str = '', writable: bool = True, dashboard: bool = True, on_request: collections.abc.Callable[[DataRequest], Any] | None = None, \*\*kwargs: Any) → [iot_devices.datapoints.NumericDataPoint](../../datapoints/index.md#iot_devices.datapoints.NumericDataPoint)
+#### numeric_data_point(name: str, , min: float | None = None, max: float | None = None, hi: float | None = None, lo: float | None = None, default: float | None = None, description: str = '', unit: str = '', handler: collections.abc.Callable[[float, float, Any], Any] | None = None, interval: float = 0, subtype: str = '', writable: bool = True, dashboard: bool = True, on_request: collections.abc.Callable[[[iot_devices.datapoints.DataRequest](../../datapoints/index.md#iot_devices.datapoints.DataRequest)], Any] | None = None, \*\*kwargs: Any) → [iot_devices.datapoints.NumericDataPoint](../../datapoints/index.md#iot_devices.datapoints.NumericDataPoint)
 
 Register a new numeric data point with the given properties.
 
@@ -310,7 +323,7 @@ Args:
   on_request: If set, will be called when the host
   : requests the value of this datapoint.  Must be threadsafe.
 
-#### string_data_point(name: str, , description: str = '', unit: str = '', handler: collections.abc.Callable[[str, float, Any], Any] | None = None, default: str | None = None, interval: float = 0, writable: bool = True, subtype: str = '', dashboard: bool = True, on_request: collections.abc.Callable[[DataRequest], Any] | None = None, \*\*kwargs: Any) → [iot_devices.datapoints.StringDataPoint](../../datapoints/index.md#iot_devices.datapoints.StringDataPoint)
+#### string_data_point(name: str, , description: str = '', unit: str = '', handler: collections.abc.Callable[[str, float, Any], Any] | None = None, default: str | None = None, interval: float = 0, writable: bool = True, subtype: str = '', dashboard: bool = True, on_request: collections.abc.Callable[[[iot_devices.datapoints.DataRequest](../../datapoints/index.md#iot_devices.datapoints.DataRequest)], Any] | None = None, \*\*kwargs: Any) → [iot_devices.datapoints.StringDataPoint](../../datapoints/index.md#iot_devices.datapoints.StringDataPoint)
 
 Register a new string data point with the given properties.
 
@@ -352,7 +365,7 @@ Args:
   on_request: If set, will be called when the host
   : requests the value of this datapoint.  Must be threadsafe.
 
-#### object_data_point(name: str, , description: str = '', unit: str = '', handler: collections.abc.Callable[[collections.abc.Mapping[str, Any], float, Any], Any] | None = None, interval: float = 0, writable: bool = True, subtype: str = '', dashboard: bool = True, default: collections.abc.Mapping[str, Any] | None = None, on_request: collections.abc.Callable[[DataRequest], Any] | None = None, \*\*kwargs: Any) → [iot_devices.datapoints.ObjectDataPoint](../../datapoints/index.md#iot_devices.datapoints.ObjectDataPoint)
+#### object_data_point(name: str, , description: str = '', unit: str = '', handler: collections.abc.Callable[[collections.abc.Mapping[str, Any], float, Any], Any] | None = None, interval: float = 0, writable: bool = True, subtype: str = '', dashboard: bool = True, default: collections.abc.Mapping[str, Any] | None = None, on_request: collections.abc.Callable[[[iot_devices.datapoints.DataRequest](../../datapoints/index.md#iot_devices.datapoints.DataRequest)], Any] | None = None, \*\*kwargs: Any) → [iot_devices.datapoints.ObjectDataPoint](../../datapoints/index.md#iot_devices.datapoints.ObjectDataPoint)
 
 Register a new object data point with the given properties.
 Here "object" means a JSON-like object.
@@ -388,7 +401,7 @@ Args:
   on_request: If set, will be called when the host
   : requests the value of this datapoint.  Must be threadsafe.
 
-#### bytestream_data_point(name: str, , description: str = '', unit: str = '', handler: collections.abc.Callable[[bytes, float, Any], Any] | None = None, writable: bool = True, dashboard: bool = True, on_request: collections.abc.Callable[[DataRequest], Any] | None = None, \*\*kwargs: Any)
+#### bytestream_data_point(name: str, , description: str = '', unit: str = '', handler: collections.abc.Callable[[bytes, float, Any], Any] | None = None, writable: bool = True, dashboard: bool = True, on_request: collections.abc.Callable[[[iot_devices.datapoints.DataRequest](../../datapoints/index.md#iot_devices.datapoints.DataRequest)], Any] | None = None, \*\*kwargs: Any)
 
 register a new bytestream data point with the
 given properties. handler will be called when it changes.
@@ -515,8 +528,6 @@ Every device must have a unique device_type name
 
 Schema defining the config
 
-#### subdevices_by_id *: weakref.WeakValueDictionary[int, [matter_device.MatterDevice](matter_device/index.md#iot_devices.devices.Matter.matter_device.MatterDevice)]*
-
 #### devices_by_node_id *: dict[int, [matter_device.MatterDevice](matter_device/index.md#iot_devices.devices.Matter.matter_device.MatterDevice)]*
 
 #### nodes_by_id *: dict[int, Any]*
@@ -529,9 +540,11 @@ Schema defining the config
 
 #### thread
 
+#### main_loop_task *: concurrent.futures.Future[None] | None*
+
 #### rescan_trigger(ev: matter_server.common.models.EventType, d: Any)
 
-#### run_coroutine(coro)
+#### run_coroutine(coro: asyncio.Coroutine[Any, Any, Any]) → concurrent.futures.Future[Any]
 
 Execute coroutine in the device's event loop.
 
@@ -554,7 +567,8 @@ Discover all commissioned Matter nodes and create subdevices.
 
 Subscribe to attribute updates for all devices.
 
-Uses subscription registry from each subdevice to determine what to monitor.
+Uses subscription registry from each
+: subdevice to determine what to monitor.
 
 #### *async* create_matter_device(node_id: int, node: Any) → None
 
@@ -569,7 +583,8 @@ Args:
 Handle Matter server node lifecycle events.
 
 Responds to node_added and node_removed events to manage subdevices.
-Attribute updates are handled via individual subscriptions with closures.
+Attribute updates are handled via individual
+subscriptions with closures.
 
 #### commission_handler(code: str, timestamp: float, annotation: str) → None
 
@@ -579,7 +594,7 @@ Attribute updates are handled via individual subscriptions with closures.
 
 #### *async* remove_matter_device(subdev_name: str)
 
-#### *async* commission_device(code: str, on_network=False) → None
+#### *async* commission_device(code: str, on_network: bool = False) → None
 
 Commission a new Matter device.
 

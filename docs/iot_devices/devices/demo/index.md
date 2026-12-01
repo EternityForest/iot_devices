@@ -28,6 +28,10 @@ Every device must have a unique device_type name
 
 Schema defining the config
 
+#### on_before_close()
+
+Subclass defined cleanup handler.
+
 #### update_config(config: dict[str, Any])
 
 Update the config dynamically at runtime.

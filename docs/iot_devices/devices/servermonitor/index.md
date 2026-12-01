@@ -8,8 +8,8 @@
 
 ## Classes
 
-| [`ServerMonitor`](#iot_devices.devices.servermonitor.ServerMonitor)   | represents exactly one "device".   |
-|-----------------------------------------------------------------------|------------------------------------|
+| [`ServerMonitor`](#iot_devices.devices.servermonitor.ServerMonitor)   | Poll a remote HTTP or ping server to make sure it is still running   |
+|-----------------------------------------------------------------------|----------------------------------------------------------------------|
 
 ## Functions
 
@@ -28,14 +28,7 @@
 
 Bases: [`iot_devices.device.Device`](../../device/index.md#iot_devices.device.Device)
 
-represents exactly one "device".
-should not be used to represent an interface to a large collection, use
-one instance per device.
-
-Note that this is meant to be subclassed twice.
-Once by the actual driver, and again by the
-host application, to detemine how to handle calls
-made by the driver.
+Poll a remote HTTP or ping server to make sure it is still running
 
 #### device_type *= 'ServerMonitor'*
 

@@ -43,7 +43,7 @@ Schema defining the config
 
 #### subscriptions *: dict[tuple[int, int, int], collections.abc.Callable]*
 
-#### set_parent_controller(parent: [iot_devices.devices.Matter.MatterControllerClient](../index.md#iot_devices.devices.Matter.MatterControllerClient)) → None
+#### set_parent_controller(parent: [iot_devices.devices.Matter.MatterControllerClient](../index.md#iot_devices.devices.Matter.MatterControllerClient) | None) → None
 
 Set reference to parent MatterControllerClient.
 
@@ -67,6 +67,10 @@ Get all registered subscriptions for this device.
 Returns:
 : Dict mapping (endpoint_id, cluster_id, attribute_id)
   to handler functions
+
+#### on_before_close()
+
+Subclass defined cleanup handler.
 
 #### on_delete()
 

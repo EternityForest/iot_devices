@@ -8,18 +8,18 @@
 
 ## Functions
 
-| [`apply_defaults`](#iot_devices.host.host.apply_defaults)(data, schema)                  |                                                      |
+| [`apply_defaults`](#iot_devices.host.host.apply_defaults)(→ dict[str, Any])              |                                                      |
 |------------------------------------------------------------------------------------------|------------------------------------------------------|
 | [`normalize_legacy_config`](#iot_devices.host.host.normalize_legacy_config)(cls, config) |                                                      |
-| [`get_host`](#iot_devices.host.host.get_host)(→ Host)                                    | Get the host that we are runing under, which is just |
+| [`get_host`](#iot_devices.host.host.get_host)(→ Host[_HostContainerTypeVar])             | Get the host that we are runing under, which is just |
 
 ## Module Contents
 
-### iot_devices.host.host.apply_defaults(data, schema)
+### iot_devices.host.host.apply_defaults(data: dict[str, Any], schema: dict[str, Any]) → dict[str, Any]
 
-### iot_devices.host.host.normalize_legacy_config(cls, config: dict[str, Any])
+### iot_devices.host.host.normalize_legacy_config(cls: type[[iot_devices.device.Device](../../device/index.md#iot_devices.device.Device)], config: dict[str, Any])
 
-### *class* iot_devices.host.host.DeviceHostContainer(host: [Host](#iot_devices.host.host.Host), parent_container: [DeviceHostContainer](#iot_devices.host.host.DeviceHostContainer) | None, device_config: collections.abc.Mapping[str, Any])
+### *class* iot_devices.host.host.DeviceHostContainer(host: [Host](#iot_devices.host.host.Host)[Any], parent_container: [DeviceHostContainer](#iot_devices.host.host.DeviceHostContainer) | None, device_config: collections.abc.Mapping[str, Any])
 
 Represents the host's associated state for one device.
 Created and made available before the device itself.
@@ -92,7 +92,8 @@ Currently does nothing except managing loop lifetime.
 
 #### close_device(name: str)
 
-Thread note:Do not reopen the device with the same name until this call returns
+Thread note:Do not reopen the device with the
+same name until this call returns. Logs failed cl
 
 #### delete_device(name: str)
 
@@ -100,14 +101,16 @@ Handle permanently deleting a device
 
 #### resolve_datapoint_name(device_name: str, datapoint_name: str) → str
 
-Given a device name and datapoint name, returns the full datapoint name in
+Given a device name and datapoint name,
+returns the full datapoint name in
 the host-wide namespace.
 
 #### *abstractmethod* string_data_point(device: str, name: str, , description: str = '', unit: str = '', handler: collections.abc.Callable[[str, float, Any], Any] | None = None, default: str | None = None, interval: float = 0, writable: bool = True, subtype: str = '', dashboard: bool = True, on_request: collections.abc.Callable[[], Any] | None = None, \*\*kwargs: Any) → None
 
 #### *abstractmethod* object_data_point(device: str, name: str, , description: str = '', unit: str = '', handler: collections.abc.Callable[[collections.abc.Mapping[str, Any], float, Any], Any] | None = None, interval: float = 0, writable: bool = True, subtype: str = '', dashboard: bool = True, default: collections.abc.Mapping[str, Any] | None = None, on_request: collections.abc.Callable[[], Any] | None = None, \*\*kwargs: Any) → None
 
-Register a new object data point with the given properties.   Here "object"
+Register a new object data point with the given properties.
+Here "object"
 means a JSON-like object.
 
 #### *abstractmethod* numeric_data_point(device: str, name: str, , min: float | None = None, max: float | None = None, hi: float | None = None, lo: float | None = None, default: float | None = None, description: str = '', unit: str = '', handler: collections.abc.Callable[[float, float, Any], Any] | None = None, interval: float = 0, subtype: str = '', writable: bool = True, dashboard: bool = True, on_request: collections.abc.Callable[[], Any] | None = None, \*\*kwargs: Any) → None
@@ -123,7 +126,8 @@ only meant to be called from within \_\_init_\_.
 Bytestream data points do not store data,
 they only push it through.
 
-Despite the name, buffers of bytes may not be broken up or combined, this is buffer oriented,
+Despite the name, buffers of bytes may not be broken up or combined,
+this is buffer oriented,
 
 #### request_data_point(device: str, name: str) → None
 
@@ -157,7 +161,7 @@ Subclass to handle data points.  Must happen locklessly.
 
 #### \_\_exit_\_(\*a: Any, \*\*k: Any)
 
-#### set_alarm(device: Host.set_alarm.device, name: str, datapoint: str, expression: str, priority: str = 'info', trip_delay: float = 0, auto_ack: bool = False, release_condition: str | None = None, \*\*kw)
+#### set_alarm(device: Host.set_alarm.device, name: str, datapoint: str, expression: str, priority: str = 'info', trip_delay: float = 0, auto_ack: bool = False, release_condition: str | None = None, \*\*kw: Any)
 
 #### get_config_for_device(parent_device_container: \_HostContainerTypeVar | None, full_device_name: str) → collections.abc.Mapping[str, Any]
 
@@ -196,7 +200,7 @@ set up yet, because this could be called from the init.
 
 #### on_before_device_added(name: str, device_container: \_HostContainerTypeVar, \*args: Any, \*\*kwargs: Any) → None
 
-### iot_devices.host.host.get_host() → [Host](#iot_devices.host.host.Host)
+### iot_devices.host.host.get_host() → [Host](#iot_devices.host.host.Host)[\_HostContainerTypeVar]
 
 Get the host that we are runing under, which is just
 the last host in this thread doing a context manager.
